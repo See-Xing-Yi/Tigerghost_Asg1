@@ -4080,13 +4080,13 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1316629397}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 426580dc06f67ac409e56f2082b01a8c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ChangeLocation
   Core: {fileID: 1316629399}
-  initialLocation: 1.295142064621019, 103.78580184950889
+  initialLocation: 1.3336982893092308, 103.77524559997714
 --- !u!114 &1377339556045437851
 MonoBehaviour:
   m_ObjectHideFlags: 0
