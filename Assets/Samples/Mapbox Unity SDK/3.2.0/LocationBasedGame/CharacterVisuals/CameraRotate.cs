@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 namespace Mapbox.Example.Scripts.MapInput
 {
@@ -6,39 +7,42 @@ namespace Mapbox.Example.Scripts.MapInput
     {
         private Vector2 _previousPosition;
         public float Speed = 1;
+
         private void Update()
         {
-            if (UnityEngine.Input.touchCount > 0)
+            var touchscreen = Touchscreen.current;
+            if (touchscreen != null && touchscreen.primaryTouch.press.isPressed)
             {
-                Touch touch = UnityEngine.Input.GetTouch(0);
-                if (touch.phase == TouchPhase.Began)
-                {
-                    _previousPosition = touch.position;
-                }
-
-                if (touch.phase == TouchPhase.Moved)
-                {
-                    Vector2 currentPosition = touch.position;
-                    var delta = currentPosition - _previousPosition;
-                    transform.Rotate(Vector3.up, delta.x * Speed);
-                    _previousPosition = currentPosition;
-                }
+                var touch = touchscreen.primaryTouch;
+                UpdateRotation(touch.press.wasPressedThisFrame, true, touch.position.ReadValue());
+                return;
             }
-            else
+
+            var mouse = Mouse.current;
+            if (mouse != null)
             {
-                if (UnityEngine.Input.GetMouseButtonDown(0))
-                {
-                    _previousPosition = UnityEngine.Input.mousePosition;
-                }
-
-                if (UnityEngine.Input.GetMouseButton(0))
-                {
-                    Vector2 currentPosition = UnityEngine.Input.mousePosition;
-                    var delta = currentPosition - _previousPosition;
-                    transform.Rotate(Vector3.up, delta.x * Speed);
-                    _previousPosition = currentPosition;
-                }
+                UpdateRotation(
+                    mouse.leftButton.wasPressedThisFrame,
+                    mouse.leftButton.isPressed,
+                    mouse.position.ReadValue());
             }
+        }
+
+        private void UpdateRotation(bool pressedThisFrame, bool isPressed, Vector2 currentPosition)
+        {
+            if (pressedThisFrame)
+            {
+                _previousPosition = currentPosition;
+            }
+
+            if (!isPressed)
+            {
+                return;
+            }
+
+            var delta = currentPosition - _previousPosition;
+            transform.Rotate(Vector3.up, delta.x * Speed);
+            _previousPosition = currentPosition;
         }
     }
 }

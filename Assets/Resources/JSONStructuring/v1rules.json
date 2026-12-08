@@ -1,0 +1,38 @@
+
+{
+  "rules": {
+    "Users": {
+      "$uid": {
+        ".read": "auth != null && auth.uid == $uid",
+        ".write": "auth != null && auth.uid == $uid",
+        "name": { ".validate": "newData.isString() && newData.val().length > 0" },
+        "noteCount": { ".validate": "newData.isNumber() && newData.val() >= 0" },
+        "profilePictureUrl": { ".validate": "newData.isString()" },
+        "lidsTouched": {
+          "$lid": {
+            ".validate": "newData.isBoolean()"
+          }
+        }
+      }
+    },
+    "Location": {
+      "$lid": {
+        "name": {
+          ".read": "auth != null",
+          ".write": false
+        },
+        "Notes": {
+          ".read": "auth != null",
+          "$noteId": {
+            ".read": "auth != null && data.child('uid').val() != auth.uid",
+            ".write": "auth != null && !data.exists() && newData.child('uid').val() == auth.uid",
+            ".validate": "newData.hasChildren(['uid', 'text'])",
+            "uid": { ".validate": "newData.val() == auth.uid" },
+            "text": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 500" },
+            "pictureUrl": { ".validate": "newData.isString()" }
+          }
+        }
+      }
+    }
+  }
+}
