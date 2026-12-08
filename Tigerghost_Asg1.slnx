@@ -3,6 +3,7 @@
   <Project Path="MapboxBaseModule.csproj" />
   <Project Path="MapboxDirectionsApi.csproj" />
   <Project Path="Unity.XR.Interaction.Toolkit.Samples.StarterAssets.csproj" />
+  <Project Path="Firebase.App.Internal.csproj" />
   <Project Path="Unity.XR.Interaction.Toolkit.Samples.StarterAssets.Editor.csproj" />
   <Project Path="MapboxImageryModule.csproj" />
   <Project Path="Assembly-CSharp.csproj" />

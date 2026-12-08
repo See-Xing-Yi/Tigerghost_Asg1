@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "649283718037",
+    "firebase_url": "https://tigerghost-a82e7-default-rtdb.asia-southeast1.firebasedatabase.app",
+    "project_id": "tigerghost-a82e7",
+    "storage_bucket": "tigerghost-a82e7.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:649283718037:android:69b750e4429d7ad346849c",
+        "android_client_info": {
+          "package_name": "com.tigerGhost.TracingMemories"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAIaeFclXEKsHh3gFVM7Z1NC5b441FvMJ4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

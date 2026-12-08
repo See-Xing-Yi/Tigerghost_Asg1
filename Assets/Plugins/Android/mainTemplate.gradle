@@ -13,8 +13,30 @@ dependencies {
     implementation group: 'com.google.code.gson', name: 'gson', version: '2.10.1'
     implementation group: 'com.google.android.gms', name: 'play-services-cronet', version: '18.0.1'
     implementation group: 'com.google.android.gms', name: 'play-services-location', version: '20.0.0'
+// Android Resolver Dependencies Start
+    implementation 'com.google.android.gms:play-services-base:18.11.0' // Assets/Firebase/Editor/DatabaseDependencies.xml:16
+    implementation 'com.google.firebase:firebase-analytics:24.0.0' // Assets/Firebase/Editor/DatabaseDependencies.xml:14
+    implementation 'com.google.firebase:firebase-app-unity:14.0.0' // Assets/Firebase/Editor/AppDependencies.xml:21
+    implementation 'com.google.firebase:firebase-auth:25.0.0' // Assets/Firebase/Editor/AuthDependencies.xml:12
+    implementation 'com.google.firebase:firebase-auth-unity:14.0.0' // Assets/Firebase/Editor/AuthDependencies.xml:19
+    implementation 'com.google.firebase:firebase-common:23.0.0' // Assets/Firebase/Editor/AppDependencies.xml:12
+    implementation 'com.google.firebase:firebase-database:23.0.0' // Assets/Firebase/Editor/DatabaseDependencies.xml:12
+    implementation 'com.google.firebase:firebase-database-unity:14.0.0' // Assets/Firebase/Editor/DatabaseDependencies.xml:21
+// Android Resolver Dependencies End
 **DEPS**}
 
+// Android Resolver Exclusions Start
+android {
+  packaging {
+      exclude ('/lib/armeabi/*' + '*')
+      exclude ('/lib/armeabi-v7a/*' + '*')
+      exclude ('/lib/mips/*' + '*')
+      exclude ('/lib/mips64/*' + '*')
+      exclude ('/lib/x86/*' + '*')
+      exclude ('/lib/x86_64/*' + '*')
+  }
+}
+// Android Resolver Exclusions End
 android {
     namespace "com.unity3d.player"
     ndkPath "**NDKPATH**"

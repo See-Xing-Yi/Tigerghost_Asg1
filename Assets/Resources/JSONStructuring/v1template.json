@@ -1,0 +1,37 @@
+{
+  "Location": {
+    "lid_001": {
+      "name": "Clock Tower",
+      "Notes": {
+        "-Nabc12345": {
+          "uid": "uid_alice",
+          "text": "Watch out for the steps here!",
+          "pictureUrl": "https://example.com/pic1.jpg"
+        },
+        "-Nabc67890": {
+          "uid": "uid_bob",
+          "text": "Great view at sunset.",
+          "pictureUrl": ""
+        }
+      }
+    }
+  },
+  "Users": {
+    "uid_alice": {
+      "name": "Alice",
+      "noteCount": 1,
+      "profilePictureUrl": "https://example.com/alice.jpg",
+      "lidsTouched": {
+        "lid_001": true
+      }
+    },
+    "uid_bob": {
+      "name": "Bob",
+      "noteCount": 1,
+      "profilePictureUrl": "",
+      "lidsTouched": {
+        "lid_001": true
+      }
+    }
+  }
+}
