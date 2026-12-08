@@ -1,7 +1,29 @@
 ﻿<Solution>
+  <Project Path="MapboxVectorModule.csproj" />
+  <Project Path="MapboxBaseModule.csproj" />
+  <Project Path="MapboxDirectionsApi.csproj" />
   <Project Path="Unity.XR.Interaction.Toolkit.Samples.StarterAssets.csproj" />
   <Project Path="Unity.XR.Interaction.Toolkit.Samples.StarterAssets.Editor.csproj" />
-  <Project Path="Unity.XR.Interaction.Toolkit.Samples.ARStarterAssets.csproj" />
+  <Project Path="MapboxImageryModule.csproj" />
   <Project Path="Assembly-CSharp.csproj" />
+  <Project Path="MapboxDebug.csproj" />
+  <Project Path="UnityMapModule.csproj" />
+  <Project Path="Mapbox.LocationModule.Tests.csproj" />
+  <Project Path="MapboxImageryModule.Editor.csproj" />
+  <Project Path="MapboxComponentSystem.csproj" />
+  <Project Path="MapboxLandmarksModule.csproj" />
+  <Project Path="Unity.XR.Interaction.Toolkit.Samples.ARStarterAssets.csproj" />
+  <Project Path="MapboxExamples.csproj" />
+  <Project Path="MapboxCustomImageryModule.csproj" />
   <Project Path="Unity.XR.Interaction.Toolkit.Samples.ARStarterAssets.Editor.csproj" />
+  <Project Path="MapboxLocationModule.csproj" />
+  <Project Path="MapboxExamples.Editor.csproj" />
+  <Project Path="MapboxBaseModule.Editor.csproj" />
+  <Project Path="MapboxGeocodingApi.csproj" />
+  <Project Path="MapboxCustomImageryModule.Editor.csproj" />
+  <Project Path="MapboxVectorModule.Editor.csproj" />
+  <Project Path="MapboxDebug.Editor.csproj" />
+  <Project Path="MapboxComponentSystem.Editor.csproj" />
+  <Project Path="MapboxLocationModule.Editor.csproj" />
+  <Project Path="MapboxUnitySDK.Editor.csproj" />
 </Solution>
