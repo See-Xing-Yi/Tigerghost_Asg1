@@ -1,11 +1,13 @@
-
 {
   "rules": {
     "Users": {
       "$uid": {
         ".read": "auth != null && auth.uid == $uid",
         ".write": "auth != null && auth.uid == $uid",
-        "name": { ".validate": "newData.isString() && newData.val().length > 0" },
+        "name": {
+          ".read": "auth != null",
+          ".validate": "newData.isString() && newData.val().length > 0"
+        },
         "noteCount": { ".validate": "newData.isNumber() && newData.val() >= 0" },
         "profilePictureUrl": { ".validate": "newData.isString()" },
         "lidsTouched": {

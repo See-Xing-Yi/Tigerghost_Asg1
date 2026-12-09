@@ -9,7 +9,7 @@ EditorBuildSettings:
     path: Assets/Scenes/ARScene.unity
     guid: 4755b35b590504809a7525fd2109c2e2
   - enabled: 0
-    path: Assets/Samples/Mapbox Unity SDK/3.2.0/LocationBasedGame/LocationGame.unity
+    path: Assets/Scenes/LocationGame.unity
     guid: 3d7560195bbf84ffb9dd8efe7762c963
   m_configObjects:
     UnityEditor.XR.ARCore.ARCoreSettings: {fileID: 11400000, guid: 6ee72d15cf39dd748a13eac57397b9af, type: 2}

@@ -1,36 +1,36 @@
 {
   "Location": {
-    "lid_001": {
-      "name": "Clock Tower",
+    "01": {
+      "name": "Block 27",
       "Notes": {
-        "-Nabc12345": {
-          "uid": "uid_alice",
-          "text": "Watch out for the steps here!",
-          "pictureUrl": "https://example.com/pic1.jpg"
+        "N1": {
+          "uid": "exampleUID1",
+          "text": "i played uno here with my friends.",
+          "pictureUrl": ""
         },
-        "-Nabc67890": {
-          "uid": "uid_bob",
-          "text": "Great view at sunset.",
+        "N2": {
+          "uid": "exampleUID2",
+          "text": "IM02 majulah",
           "pictureUrl": ""
         }
       }
     }
   },
   "Users": {
-    "uid_alice": {
+    "exampleUID1": {
       "name": "Alice",
       "noteCount": 1,
-      "profilePictureUrl": "https://example.com/alice.jpg",
+      "profilePictureUrl": "",
       "lidsTouched": {
-        "lid_001": true
+        "01": true
       }
     },
-    "uid_bob": {
+    "exampleUID2": {
       "name": "Bob",
       "noteCount": 1,
       "profilePictureUrl": "",
       "lidsTouched": {
-        "lid_001": true
+        "01": true
       }
     }
   }
