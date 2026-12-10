@@ -105,8 +105,8 @@ public class MyAuthScript : MonoBehaviour
             {
                 var authResult = task.Result;
                 Debug.Log($"User Created, UID is {authResult.User.UserId}");
-                var player = new Player("Unchanged", 10, Vector3.zero);
-                var json = JsonUtility.ToJson(player);
+                var player = new Player("Unchanged");
+                var json = player.ToJson();
                 FirebaseDatabase
                 .DefaultInstance
                 .GetReference("player")
@@ -162,7 +162,7 @@ public class MyAuthScript : MonoBehaviour
                     else if (task.IsCompleted)
                     {
                         var json = task.Result.GetRawJsonValue();
-                        var player = JsonUtility.FromJson<Player>(json);
+                        var player = Player.FromJson(json);
                         Debug.Log($"Player data loaded: {player.name}");
                         SceneManager.LoadScene("GameScene");
                     }
