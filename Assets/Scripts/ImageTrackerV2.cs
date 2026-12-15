@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using Firebase;
+using Firebase.Auth;
 using Firebase.Database;
 using Google.MiniJSON;
 using TMPro;
@@ -25,6 +26,9 @@ public class ImageTrackerV2 : MonoBehaviour
 
     [SerializeField]
     private GameObject postitPrefab;
+
+    [SerializeField]
+    private Material currentUserPostItMaterial;
 
     [Header("Database / JSON Fallback")]
     [Tooltip("If true, reads from localJsonTemplate when Firebase is unavailable or in Editor.")]
@@ -383,6 +387,7 @@ public class ImageTrackerV2 : MonoBehaviour
         int count = notes.Count;
         if (count == 0) return;
 
+        string currentUserUid = GetCurrentUserUid();
         int cols = maxColumns > 0 ? Mathf.Min(maxColumns, count) : Mathf.CeilToInt(Mathf.Sqrt(count));
         int rows = Mathf.CeilToInt((float)count / cols);
 
@@ -391,6 +396,24 @@ public class ImageTrackerV2 : MonoBehaviour
             NoteEntry note = notes[i];
             GameObject noteObj = Instantiate(postitPrefab, parent);
             noteObj.name = $"PostIt_{note.NoteId}_{note.AuthorName}";
+
+            if (!string.IsNullOrEmpty(currentUserUid) &&
+                string.Equals(note.Uid, currentUserUid, StringComparison.Ordinal))
+            {
+                Renderer noteRenderer = noteObj.GetComponent<Renderer>();
+                if (currentUserPostItMaterial == null)
+                {
+                    Debug.LogWarning("[ImageTrackerV2] Current-user post-it material is not assigned.", this);
+                }
+                else if (noteRenderer == null)
+                {
+                    Debug.LogWarning($"[ImageTrackerV2] No Renderer found on current-user note {noteObj.name}.", noteObj);
+                }
+                else
+                {
+                    noteRenderer.sharedMaterial = currentUserPostItMaterial;
+                }
+            }
 
             int col = i % cols;
             int row = i / cols;
@@ -407,6 +430,19 @@ public class ImageTrackerV2 : MonoBehaviour
             noteObj.transform.localRotation = postitPrefab.transform.localRotation;
 
             PopulatePostItUI(noteObj, note);
+        }
+    }
+
+    private static string GetCurrentUserUid()
+    {
+        try
+        {
+            return FirebaseAuth.DefaultInstance?.CurrentUser?.UserId ?? string.Empty;
+        }
+        catch (Exception ex)
+        {
+            Debug.LogWarning($"[ImageTrackerV2] Could not read the current Firebase user: {ex.Message}");
+            return string.Empty;
         }
     }
 

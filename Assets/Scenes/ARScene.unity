@@ -941,7 +941,7 @@ MonoBehaviour:
     m_Bits: 1
   m_VolumeTrigger: {fileID: 0}
   m_VolumeFrameworkUpdateModeOption: 2
-  m_RenderPostProcessing: 0
+  m_RenderPostProcessing: 1
   m_Antialiasing: 0
   m_AntialiasingQuality: 2
   m_StopNaN: 0
@@ -1345,12 +1345,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.CanvasScaler
-  m_UiScaleMode: 0
+  m_UiScaleMode: 1
   m_ReferencePixelsPerUnit: 100
   m_ScaleFactor: 1
   m_ReferenceResolution: {x: 800, y: 600}
   m_ScreenMatchMode: 0
-  m_MatchWidthOrHeight: 0
+  m_MatchWidthOrHeight: 0.5
   m_PhysicalUnit: 3
   m_FallbackScreenDPI: 96
   m_DefaultSpriteDPI: 96
@@ -2562,6 +2562,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ImageTrackerV2
   trackedImageManager: {fileID: 331264289}
   postitPrefab: {fileID: 1558470765971624103, guid: 43d7daf35802b5c489e401c012746189, type: 3}
+  currentUserPostItMaterial: {fileID: 2100000, guid: bf32a570ccb31f3429aa95ec3c5189f3, type: 2}
   useLocalJsonFallback: 1
   localJsonTemplate: {fileID: 4900000, guid: 27bd8df7caec27a44945edf920f75978, type: 3}
   gridSpacing: {x: 0.48, y: 0.48}
