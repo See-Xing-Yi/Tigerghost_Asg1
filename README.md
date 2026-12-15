@@ -7,6 +7,10 @@ This is an application that allows for people to share memories with others, sim
 GPS tracking of your location - Go to the marker location yourself to relive those memories!
 Memory Bank - Share your memorable moments with everyone, and take a look at what other memories have been made here!
 
+**Firebase Features**
+Realtime Database - For locations, users
+Authentication - Stores with email, creates unique User ID 
+
 ## Software/Hardware Requirements
 **Software:** Minimum Android 14
 
