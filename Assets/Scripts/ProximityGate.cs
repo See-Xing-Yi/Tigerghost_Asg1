@@ -11,6 +11,8 @@ public class ProximityGate : MonoBehaviour
     [SerializeField] private MapboxMapBehaviour mapBehaviour;
     [SerializeField] private Transform player;
     [SerializeField] private Button scanButton;
+    [SerializeField] private GameObject scanOnObject;
+    [SerializeField] private GameObject scanOffObject;
     [SerializeField] private float exitBufferMeters = 5f;
 
     private Waypoint[] waypoints;
@@ -22,6 +24,16 @@ public class ProximityGate : MonoBehaviour
 
     public Waypoint ActiveWaypoint => active;
 
+    public bool IsWithinRange(Waypoint waypoint)
+    {
+        if (!hasPlayerPosition || waypoint == null)
+        {
+            return false;
+        }
+
+        return Distance(waypoint) <= waypoint.radiusMeters;
+    }
+
     public void SetPlayerPosition(double lat, double lon)
     {
         playerLat = lat;
@@ -29,27 +41,36 @@ public class ProximityGate : MonoBehaviour
         hasPlayerPosition = true;
     }
 
+    private void Awake()
+    {
+        if (mapBehaviour != null)
+        {
+            mapBehaviour.Initialized += OnMapInitialized;
+        }
+    }
+
     private void Start()
     {
-        if (scanButton == null)
+        if (scanOnObject == null && scanButton != null)
         {
-            Debug.LogError("ProximityGate requires a scan button.", this);
+            scanOnObject = scanButton.gameObject;
+        }
+
+        if (scanOnObject == null)
+        {
+            Debug.LogError("ProximityGate requires a scan button or scanOnObject.", this);
             enabled = false;
             return;
         }
 
-        scanButton.gameObject.SetActive(false);
+        SetScanState(false);
         waypoints = Resources.LoadAll<Waypoint>("Waypoints");
         if (waypoints.Length == 0)
         {
             Debug.LogError("No waypoint assets found in Assets/Resources/Waypoints.", this);
         }
 
-        if (mapBehaviour != null)
-        {
-            mapBehaviour.Initialized += OnMapInitialized;
-        }
-        else if (player != null)
+        if (mapBehaviour == null && player != null)
         {
             Debug.LogError("Assign a MapboxMapBehaviour to read the player's Transform.", this);
         }
@@ -68,7 +89,7 @@ public class ProximityGate : MonoBehaviour
         var wait = new WaitForSeconds(1f);
         while (true)
         {
-            if (player != null && map != null)
+            if (player != null && map != null && mapBehaviour.UnityContext != null && mapBehaviour.UnityContext.MapRoot != null)
             {
                 var mapRoot = mapBehaviour.UnityContext.MapRoot;
                 var playerPosition = mapRoot.InverseTransformPoint(player.position);
@@ -113,7 +134,20 @@ public class ProximityGate : MonoBehaviour
             }
         }
 
-        scanButton.gameObject.SetActive(active != null);
+        SetScanState(active != null);
+    }
+
+    private void SetScanState(bool inRange)
+    {
+        if (scanOnObject != null)
+        {
+            scanOnObject.SetActive(inRange);
+        }
+
+        if (scanOffObject != null)
+        {
+            scanOffObject.SetActive(!inRange);
+        }
     }
 
     private double Distance(Waypoint waypoint) =>
