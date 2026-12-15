@@ -7,16 +7,27 @@ public class WaypointManager : MonoBehaviour
 {
     [SerializeField] private MapboxMapBehaviour MapBehaviour;
     [SerializeField] private Transform Marker;
+    [SerializeField] private ProximityGate proximityGate;
+
+    private void Awake()
+    {
+        if (proximityGate == null)
+        {
+            proximityGate = GetComponent<ProximityGate>();
+        }
+
+        if (MapBehaviour != null)
+        {
+            MapBehaviour.Initialized += OnMapReady;
+        }
+    }
 
     private void Start()
     {
         if (MapBehaviour == null)
         {
             Debug.LogError("WaypointManager requires a MapboxMapBehaviour.", this);
-            return;
         }
-
-        MapBehaviour.Initialized += OnMapReady;
     }
 
     private void OnMapReady(MapboxMap map)
@@ -50,6 +61,12 @@ public class WaypointManager : MonoBehaviour
 
             var marker = Instantiate(Marker, mapRoot, false);
             marker.localPosition = localPosition;
+
+            var waypointMarker = marker.GetComponent<WaypointMarker>();
+            if (waypointMarker != null)
+            {
+                waypointMarker.Initialize(waypoint, proximityGate);
+            }
         }
     }
 

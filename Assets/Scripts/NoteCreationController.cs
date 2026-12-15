@@ -258,6 +258,7 @@ public class NoteCreationController : MonoBehaviour
                 .Push();
 
             await newNoteRef.SetValueAsync(noteData);
+            await TryRecordLocationTouchedAsync(dbRoot, uid, locationId);
 
             if (this == null) return;
 
@@ -287,6 +288,26 @@ public class NoteCreationController : MonoBehaviour
         finally
         {
             isSubmitting = false;
+        }
+    }
+
+    private static async Task TryRecordLocationTouchedAsync(DatabaseReference dbRoot, string uid, string locationId)
+    {
+        if (string.IsNullOrEmpty(uid) || string.IsNullOrEmpty(locationId)) return;
+
+        try
+        {
+            await dbRoot
+                .Child("Users")
+                .Child(uid)
+                .Child("lidsTouched")
+                .Child(locationId)
+                .SetValueAsync(true);
+        }
+        catch (Exception ex)
+        {
+            string details = ex.InnerException != null ? ex.InnerException.Message : ex.Message;
+            Debug.LogWarning($"[NoteCreationController] Could not update Users/{uid}/lidsTouched/{locationId} ({details}).");
         }
     }
 
