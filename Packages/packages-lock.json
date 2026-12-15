@@ -1,7 +1,7 @@
 {
   "dependencies": {
     "com.mapbox.sdk": {
-      "version": "file:C:/Users/bongo/Downloads/mapbox-unity-sdk-3.2.0",
+      "version": "file:C:/Users/See Xing Yi/Downloads/mapbox-unity-sdk-3.2.0/mapbox-unity-sdk-3.2.0",
       "depth": 0,
       "source": "local",
       "dependencies": {
